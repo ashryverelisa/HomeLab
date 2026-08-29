@@ -1,0 +1,8 @@
+http:
+  routers:
+    traefik-dashboard:
+      rule: "Host(`domain here`)"
+      entryPoints:
+        - websecure
+      service: api@internal
+      tls: {}

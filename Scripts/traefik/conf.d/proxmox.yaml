@@ -1,0 +1,24 @@
+http:
+  routers:
+    proxmox:
+      rule: "Host(`proxmox.domain here`)"
+      entryPoints:
+        - websecure
+      service: proxmox
+      tls:
+        certResolver: letsencrypt
+        domains:
+         - main: "domain here"
+           sans:
+             - "*.domain here"
+
+  services:
+    proxmox:
+      loadBalancer:
+        servers:
+          - url: "ip here"
+        serversTransport: insecure-transport
+
+  serversTransports:
+    insecure-transport:
+      insecureSkipVerify: true
