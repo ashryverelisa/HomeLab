@@ -1,6 +1,8 @@
 providers:
   file:
     directory: /etc/traefik/conf.d/
+  docker:
+    exposedByDefault: false
 
 entryPoints:
   web:
