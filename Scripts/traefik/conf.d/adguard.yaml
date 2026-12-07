@@ -1,0 +1,15 @@
+http:
+  routers:
+    adguard:
+      rule: "Host(`domain here`)"
+      entrypoints:
+        - websecure
+      service: adguard
+      tls:
+        certResolver: letsencrypt
+
+  services:
+    adguard:
+      loadBalancer:
+        servers:
+          - url: "ip here"

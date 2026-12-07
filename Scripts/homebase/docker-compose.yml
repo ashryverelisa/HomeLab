@@ -1,0 +1,39 @@
+services:
+  app:
+    image: ghcr.io/ashryverelisa/home-base-system:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Password must match POSTGRES_PASSWORD below; avoid ";" in it.
+      ConnectionStrings__HomeBase: "Host=db;Port=5432;Database=homebase;Username=homebase;Password='homebase"
+      Ingest__ApiKey: "homebase"
+    volumes:
+      - homebase-data:/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.homebase.rule=Host(`domain.de`)"
+      - "traefik.http.routers.homebase.entrypoints=websecure"
+      - "traefik.http.routers.homebase.tls.certresolver=letsencrypt"
+      - "traefik.http.services.homebase.loadbalancer.server.port=8080"
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: homebase
+      POSTGRES_USER: homebase
+      POSTGRES_PASSWORD: homebase
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - homebase-db:/var/lib/postgresql/data
+
+volumes:
+  homebase-data:
+  homebase-db:

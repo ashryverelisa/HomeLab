@@ -1,0 +1,15 @@
+http:
+  routers:
+    dustbunny:
+      rule: "Host(`domain here`)"
+      entrypoints:
+        - websecure
+      service: dustbunny
+      tls:
+        certResolver: letsencrypt
+
+  services:
+    dustbunny:
+      loadBalancer:
+        servers:
+          - url: "ip here"
